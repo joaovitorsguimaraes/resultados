@@ -1,0 +1,54 @@
+codigo 1 
+package codigos;
+
+public class Codigo1 {
+	public static void main(String[] args) {
+		Contato c = new Contato ("Asdrubal", "9.9999-9999");
+		System.out.println(c);
+	}
+	static class Contato {
+		private final String nome;
+		private final String telefone;
+		Contato(String nome, String telefone){
+			this.nome = nome;
+			this.telefone = telefone;
+		}
+		
+		@Override
+		public String toString() {
+			return "Nome: " + nome + " - " + "Fone: "+ telefone; 
+		}
+	}
+	
+	
+}
+
+codigo 2
+package codigos;
+
+public class Codigo2 {
+	public static void main(String[] args) {
+		// Produtos e seus respectivos preços: Xuxu:4.99 ... Maçã:3.99
+		String[] produtos = {"Xuxu", "Melão", "Goiaba", "Maçã"};
+		double[] precos = {4.99, 2.99, 1.99, 3.99};
+		
+		//BubbleSort
+		for (int x = 0; x < produtos.length - 1; x++) {
+			for (int y = x + 1; y < produtos.length; y++) {
+				if (produtos[x].compareTo(produtos[y]) > 0) {
+					String auxproduto = produtos[x];
+					produtos[x] = produtos[y];
+					produtos[y] = auxproduto;
+					
+					double auxpreco = precos[x];
+		            precos[x] = precos[y];
+		            precos[y] = auxpreco;
+				}
+			}
+		}
+		
+		for (int cont = 0; cont < produtos.length; cont++) {
+			System.out.println(produtos[cont] + ": " + precos[cont]);
+		}
+	}
+}
